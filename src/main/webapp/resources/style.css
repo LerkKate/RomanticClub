@@ -1,0 +1,88 @@
+/* Общие стили страницы */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f8ff;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Заголовки */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+/* Блок сообщения игры - центрированный */
+.game-message {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 700px; /* ограничение ширины */
+    width: 90%; /* адаптивность */
+    margin: 0 auto; /* центрирование по горизонтали */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.game-message p {
+    font-size: 1.2em;
+    line-height: 1.5;
+}
+
+/* Стиль для изображений */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Формы и кнопки */
+form {
+    text-align: center;
+}
+
+input[type="radio"] {
+    margin-right: 10px;
+}
+
+label {
+    font-size: 1.1em;
+    margin-right: 20px;
+}
+
+input[type="submit"] {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.2em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+input[type="submit"]:hover {
+    background-color:#2980b9;
+    transform: scale(1.05);
+}
+
+/* Стиль для ссылок (если используете) */
+a {
+    display:inline-block;
+    padding :12px25px;
+    background-color:#27ae60;
+    color:white;
+    text-decoration:none;
+    border-radius :8px;
+    font-size :1.2em;
+    transition :background-color .3s ease , transform .2s ease ;
+}
+a:hover {
+    background-color:#229954;
+    transform :scale(1.05);
+}
