@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <title>Твое путешествие</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/style.css">
+<%--    <script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>--%>
 </head>
 <body>
 <h1>Твое путешествие</h1>
+
 <div class="game-message">
     <p>${sessionScope.gameState.message}</p>
 </div>
@@ -16,13 +18,17 @@
 <form method="post" action="/game">
     <c:choose>
         <c:when test="${sessionScope.showChoice}">
+            <!-- Таймер (под заголовком или где удобнее) -->
+            <h2>Осталось времени:
+                <div id="timer">00:00:15</div>
+            </h2>
             <!-- Доброта -->
             <input type="radio" id="option1" name="choice" value="Доброта" required>
             <label for="option1">Доброта</label><br/>
 
             <!-- Хитрость -->
             <input type="radio" id="option2" name="choice" value="Хитрость">
-            <label for="option2">Хитрость</label><br/><br/>
+            <label id="label2" for="option2">Ловкость</label><br/><br/>
 
             <input type="submit" value="Выбрать">
 
@@ -32,5 +38,30 @@
         </c:when>
     </c:choose>
 </form>
+<%--<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>--%>
+<%--<script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>--%>
+<%--<script>--%>
+<%--    document.addEventListener('DOMContentLoaded', () => {--%>
+<%--        const timerDisplay = document.getElementById('timer');--%>
+
+<%--        const timer = new easytimer.Timer();--%>
+
+<%--        timer.addEventListener('secondsUpdated', () => {--%>
+<%--            const timeString = timer.getTimeValues().toString(); // формат "mm:ss"--%>
+<%--            timerDisplay.textContent = timeString;--%>
+<%--        });--%>
+
+<%--        timer.addEventListener('targetAchieved', () => {--%>
+<%--            Swal.fire('Время истекло!', '', 'warning');--%>
+<%--            document.getElementById('option2').setAttribute("hidden","true");--%>
+<%--            document.getElementById('label2').textContent="";--%>
+<%--            // Можно добавить дополнительные действия, например, отключить форму или автоматический переход--%>
+<%--        });--%>
+
+<%--        // Запускаем отсчет с 15 секунд--%>
+<%--        timer.start({countdown: true, startValues: {seconds: 15}});--%>
+<%--    });--%>
+
+<%--</script>--%>
 </body>
 </html>
