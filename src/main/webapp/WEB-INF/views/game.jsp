@@ -5,22 +5,25 @@
     <meta charset="UTF-8">
     <title>Твое путешествие</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/style.css">
-<%--    <script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>--%>
+    <%--    <script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>--%>
 </head>
 <body>
 <h1>Твое путешествие</h1>
 
 <div class="game-message">
-    <p>${sessionScope.gameState.message}</p>
+    <%--    <p>class="styled-text" ${sessionScope.gameState.message}</p>--%>
+    <p id="text" class="styled-text">
+        ${sessionScope.gameState.message}
+    </p>
 </div>
 
 <!-- Проверяем условие -->
 <form method="post" action="/game">
     <c:choose>
         <c:when test="${sessionScope.showChoice}">
-            <!-- Таймер (под заголовком или где удобнее) -->
+            <!-- Таймер  -->
             <h2>Осталось времени:
-                <div id="timer">00:00:15</div>
+                <div id="timer">00:00:45</div>
             </h2>
             <!-- Доброта -->
             <input type="radio" id="option1" name="choice" value="Доброта" required>
@@ -37,31 +40,40 @@
             <a href="${pageContext.request.contextPath}/game">Продолжить путешествие</a>
         </c:when>
     </c:choose>
+
+    <c:if test="${sessionScope.showPicture}">
+        <img src="${pageContext.request.contextPath}${sessionScope.pathImage}" alt="Знакомство"
+             style="width:700px; height:550px;object-fit:cover;">
+    </c:if>
+
 </form>
-<%--<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>--%>
-<%--<script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>--%>
-<%--<script>--%>
-<%--    document.addEventListener('DOMContentLoaded', () => {--%>
-<%--        const timerDisplay = document.getElementById('timer');--%>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const timerDisplay = document.getElementById('timer');
 
-<%--        const timer = new easytimer.Timer();--%>
+        const timer = new easytimer.Timer();
 
-<%--        timer.addEventListener('secondsUpdated', () => {--%>
-<%--            const timeString = timer.getTimeValues().toString(); // формат "mm:ss"--%>
-<%--            timerDisplay.textContent = timeString;--%>
-<%--        });--%>
+        timer.addEventListener('secondsUpdated', () => {
+            const timeString = timer.getTimeValues().toString(); // формат "mm:ss"
+            timerDisplay.textContent = timeString;
+        });
 
-<%--        timer.addEventListener('targetAchieved', () => {--%>
-<%--            Swal.fire('Время истекло!', '', 'warning');--%>
-<%--            document.getElementById('option2').setAttribute("hidden","true");--%>
-<%--            document.getElementById('label2').textContent="";--%>
-<%--            // Можно добавить дополнительные действия, например, отключить форму или автоматический переход--%>
-<%--        });--%>
+        timer.addEventListener('targetAchieved', () => {
+            Swal.fire('Время истекло!', '', 'warning');
+            document.getElementById('option2').setAttribute("hidden", "true");
+            document.getElementById('label2').textContent = "";
+        });
 
-<%--        // Запускаем отсчет с 15 секунд--%>
-<%--        timer.start({countdown: true, startValues: {seconds: 15}});--%>
-<%--    });--%>
+        // Запускаем отсчет с 45 секунд
+        timer.start({countdown: true, startValues: {seconds: 45}});
+    });
 
-<%--</script>--%>
+</script>
+<script>
+    const p = document.getElementById('text');
+    p.innerHTML = p.innerText.replace(/([.!?])\s*/g, '$1<br>');
+</script>
 </body>
 </html>

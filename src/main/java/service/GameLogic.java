@@ -1,10 +1,10 @@
 package service;
 
+
 import model.GameState;
 import model.Text;
 
-import static model.Text.finalText;
-import static model.Text.initialText;
+import static model.Text.*;
 
 public class GameLogic {
     /**
@@ -25,31 +25,7 @@ public class GameLogic {
      * Метод для определения текста
      */
     public static String textOnStep(int step) {
-        String viewText;
-        switch (step) {
-            case 1:
-                viewText = Text.texts.get(1);
-                break;
-            case 2:
-                viewText = Text.texts.get(2);
-                break;
-            case 3:
-                viewText = Text.texts.get(3);
-                break;
-            case 4:
-                viewText = Text.texts.get(4);
-                break;
-            case 5:
-                viewText = Text.texts.get(5);
-                break;
-            case 6:
-                viewText = Text.texts.get(6);
-                break;
-            default:
-                viewText = "Не задан текст!!!";
-                break;
-        }
-        return viewText;
+        return Text.texts.get(step);
     }
 
     /**
@@ -76,23 +52,11 @@ public class GameLogic {
         GameState newGameState;
         int nextStep = gameStat.getCurrentStep() + 1;
 
-        // Если четное - только текст
-        if ((gameStat.getCurrentStep() % 2 == 0) && !(gameStat.getCurrentStep() == 6)) {
-            newGameState = gameStat.nextStep(nextStep, textOnStep(nextStep));
-            return newGameState;
-
-        } else {
-            // Если нечетное, то проверяем равно ли 6, если не равно - выбор стата, если равно - конец игры
-            if (gameStat.getCurrentStep() == 6) {
-                if (gameStat.getKidness() > gameStat.getCunning()) {
-                    newGameState = gameStat.finalStep(finalText.get("Kindness"));
-                    newGameState.setPathOfKind(true);
-                } else {
-                    newGameState = gameStat.finalStep(finalText.get("cunning"));
-                }
-                return newGameState;
-            } else {
-                GameLogic.makeStat(gameStat, choice);
+        // Три шага при угадываниии слова увеличивают оба стата
+        if((gameStat.getCurrentStep() % 2 == 0)&&(gameStat.getCurrentStep()>29)&& (gameStat.getCurrentStep()<43)){
+            if(choice.equals("угадали")) {
+                GameLogic.makeStat(gameStat, "Хитрость");
+                GameLogic.makeStat(gameStat, "Доброта");
                 newGameState = gameStat.incrStat(nextStep,
                         textOnStep(nextStep),
                         gameStat.getCunning(),
@@ -100,7 +64,37 @@ public class GameLogic {
                 );
                 return newGameState;
             }
+        }
+        // Если текущий шаг четный и не финальный
+        if ((gameStat.getCurrentStep() % 2 == 0) && !(gameStat.getCurrentStep() == 44)) {
+            newGameState = gameStat.nextStep(nextStep, textOnStep(nextStep));
+            return newGameState;
 
+        } else {
+            // Если нечетное, то проверяем равно ли последнему, если не равно - выбор стата, если равно - конец игры
+            if (gameStat.getCurrentStep() == 44) {
+                if (gameStat.getKidness() > gameStat.getCunning()) {
+                    newGameState = gameStat.finalStep(finalText.get("Kindness"));
+                    newGameState.setPathOfKind(true);
+                } else {
+                    newGameState = gameStat.finalStep(finalText.get("cunning"));
+                }
+                return newGameState;
+            } else // обработка, если текущий нечетный
+            {
+                if(choice == null){
+                    newGameState = gameStat.nextStepWithPicture(nextStep, textOnStep(nextStep));
+                    return newGameState;
+                }
+                else{
+                GameLogic.makeStat(gameStat, choice);
+                newGameState = gameStat.incrStatWithPicture(nextStep,
+                        textOnStep(nextStep),
+                        gameStat.getCunning(),
+                        gameStat.getKidness()
+                );
+                return newGameState;}
+            }
         }
     }
 
@@ -108,8 +102,17 @@ public class GameLogic {
     public static GameState startGame() {
         initialText();
         finalText();
+        phrasesMap();
         GameState currentGameStat = GameState.initial();
         return currentGameStat;
+    }
+
+
+    // Метод формирующий путь до изображения/видео
+    public static String picturePath(int currentStep) {
+        String path;
+        path = "/images/meet/" + currentStep + ".jpg";
+        return path;
     }
 
 }

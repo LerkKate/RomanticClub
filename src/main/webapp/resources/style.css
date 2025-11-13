@@ -31,6 +31,20 @@ h1 {
     line-height: 1.5;
 }
 
+.styled-text {
+    color: #333333;        /* Цвет текста (темно-серый) */
+    font-size: 16px;       /* Размер шрифта */
+    font-weight: bold;     /* Жирное начертание */
+    font-family: Arial, sans-serif; /* Шрифт */
+    line-height: 1.5;      /* Высота строки для читаемости */
+    text-align: justify;   /* Выравнивание текста по ширине */
+ /* Подчеркивание текста */
+    letter-spacing: 2px;   /* Межбуквенное расстояние */
+    word-spacing: 4px;     /* Межсловное расстояние */
+    background-color: #f0f0f0; /* Цвет фона для текста (опционально) */
+    padding: 10px;         /* Внутренние отступы */
+}
+
 /* Стиль для изображений */
 img {
     display: block;
@@ -39,6 +53,7 @@ img {
     margin: 20px auto;
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+
 }
 
 /* Формы и кнопки */
@@ -74,7 +89,7 @@ input[type="submit"]:hover {
 /* Стиль для ссылок (если используете) */
 a {
     display:inline-block;
-    padding :12px25px;
+    padding :25px;
     background-color:#27ae60;
     color:white;
     text-decoration:none;

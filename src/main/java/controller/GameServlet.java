@@ -1,7 +1,9 @@
 package controller;
 
 import model.GameState;
+import model.Phrases;
 import model.Player;
+import model.Text;
 import service.GameLogic;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,6 +13,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.util.ArrayList;
+
+import static model.Text.phrases;
+import static service.GameLogic.picturePath;
 
 
 @WebServlet(name = "GameServlet", urlPatterns = {"/game"})
@@ -30,6 +36,8 @@ public class GameServlet extends HttpServlet {
         if (gameState == null) {
             gameState = GameLogic.startGame();
             session.setAttribute("gameState", gameState);
+            req.getRequestDispatcher("/WEB-INF/views/game.jsp").
+                    forward(req, response);
         } else {
             if (gameState.gameOver) {
                 boolean pathOfKidness = gameState.isPathOfKind();
@@ -41,15 +49,54 @@ public class GameServlet extends HttpServlet {
             } else {
                 GameState newState = GameLogic.newStep(gameState, "Продолжить");
                 session.setAttribute("gameState", newState);
-                if (newState.getCurrentStep() == 1 || newState.getCurrentStep() == 3 || newState.getCurrentStep() == 5) {
+                if (newState.getCurrentStep() == 30 || newState.getCurrentStep() == 32 || newState.getCurrentStep() == 34) {
+                    if (newState.getCurrentStep() == 30) {
+                        session.setAttribute("world", "выбор");
+                    }
+                    if (newState.getCurrentStep() == 32) {
+                        session.setAttribute("world", "дружба");
+                    }
+                    if (newState.getCurrentStep() == 34) {
+                        session.setAttribute("world", "любовь");
+                    }
+                    session.setAttribute("showPicture", true);
+                    session.setAttribute("pathImage", gameState.getPathImage());
+                    req.getRequestDispatcher("/WEB-INF/views/labyrinth.jsp").
+                            forward(req, response);
+                    return;
+                }
+                if (newState.getCurrentStep() == 36 || newState.getCurrentStep() == 38 || newState.getCurrentStep() == 40 || newState.getCurrentStep() == 42) {
+
+                    ArrayList<Phrases> variants = phrases.get(newState.getCurrentStep());
+                    session.setAttribute("variants",variants);
+                    session.setAttribute("correctIndex", 1);
+                    session.setAttribute("showPicture", true);
+                    session.setAttribute("pathImage", gameState.getPathImage());
+                    req.getRequestDispatcher("/WEB-INF/views/keyPhrase.jsp").
+                            forward(req, response);
+                    return;
+                }
+                if (!(newState.getCurrentStep() % 2 == 0) && newState.getCurrentStep() < 29) {
+                    session.setAttribute("showPicture", false);
                     session.setAttribute("showChoice", true);
+                    req.getRequestDispatcher("/WEB-INF/views/game.jsp").
+                            forward(req, response);
                 } else {
                     session.setAttribute("showChoice", false);
+                    session.setAttribute("showPicture", false);
+                    req.getRequestDispatcher("/WEB-INF/views/game.jsp").
+                            forward(req, response);
+                    if (newState.getCurrentStep() < 29) {
+                        session.setAttribute("showPicture", true);
+                        session.setAttribute("pathImage", gameState.getPathImage());
+                        req.getRequestDispatcher("/WEB-INF/views/game.jsp").
+                                forward(req, response);
+                    }
                 }
             }
         }
-        req.getRequestDispatcher("/WEB-INF/views/game.jsp").
-                forward(req, response);
+//        req.getRequestDispatcher("/WEB-INF/views/game.jsp").
+//                forward(req, response);
     }
 
 
@@ -82,17 +129,24 @@ public class GameServlet extends HttpServlet {
             // Обрабатываем выбор игрока
             GameState newState = GameLogic.newStep(currentState, choice);
             session.setAttribute("gameState", newState);
-            if (newState.getCurrentStep() == 1 || newState.getCurrentStep() == 3 || newState.getCurrentStep() == 5) {
+            if (!(newState.getCurrentStep() % 2 == 0) && (newState.getCurrentStep() < 29)) {
                 session.setAttribute("showChoice", true);
             } else {
                 session.setAttribute("showChoice", false);
+                if (newState.getCurrentStep() % 2 == 0) {
+                    session.setAttribute("showPicture", true);
+                    session.setAttribute("pathImage", currentState.getPathImage());
+                } else {
+                    session.setAttribute("showPicture", false);
+                }
             }
 
         } catch (IllegalArgumentException e) {
             // Обработка неверного выбора
             req.setAttribute("error", "Неверный выбор, попробуйте еще раз");
-            req.getRequestDispatcher("/WEB-INF/views/game.jsp").forward(req, response);
         }
+        req.getRequestDispatcher("/WEB-INF/views/game.jsp").forward(req, response);
+
     }
 
     public String getResultString(String choice) {

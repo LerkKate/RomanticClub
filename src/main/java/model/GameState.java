@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import static service.GameLogic.picturePath;
+
 /**
  * Модель состояния игры.
  * <p>
@@ -31,6 +33,9 @@ public class GameState {
     public boolean pathOfKind;
     public int kindness;
     public int cunning;
+    public boolean meet;
+    public boolean labirint;
+    public String pathImage;
 
 
     public static GameState initial() {
@@ -41,15 +46,36 @@ public class GameState {
                 .message(Text.texts.get(0))
                 .gameOver(false)
                 .pathOfKind(false)
+                .meet(false)
+                .pathImage(null)
+                .labirint(false)
                 .build();
     }
 
     public GameState nextStep(int step, String msg) {
         setCurrentStep(step);
         setMessage(msg);
+        setMeet(false);
         return this;
     }
 
+    public GameState nextStepWithPicture(int step, String msg) {
+        setCurrentStep(step);
+        setMessage(msg);
+        setMeet(true);
+        setPathImage(picturePath(step));
+        return this;
+    }
+
+    public GameState incrStatWithPicture(int step, String msg, int cunning, int kindness) {
+        setCurrentStep(step);
+        setMessage(msg);
+        setMeet(true);
+        setPathImage(picturePath(step));
+        setKidness(kindness);
+        setCunning(cunning);
+        return this;
+    }
 
     public GameState incrStat(int step, String msg, int cunning, int kindness) {
         setCurrentStep(step);
@@ -59,9 +85,12 @@ public class GameState {
         return this;
     }
 
+//    public GameState labirintGame(int step, String msg)
+//    {}
+
     public GameState finalStep(String msg) {
         return GameState.builder()
-                .currentStep(7)
+                .currentStep(35)
                 .message(msg)
                 .gameOver(true)
                 .build();
@@ -72,7 +101,7 @@ public class GameState {
         return kindness;
     }
 
-    public void setKidness(int cindness) {
-        this.kindness = cindness;
+    public void setKidness(int kindness) {
+        this.kindness = kindness;
     }
 }
