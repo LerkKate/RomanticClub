@@ -18,7 +18,7 @@
         <p>Готовы ли вы принять вызов? Время неумолимо. Вперед, на борьбу со злом!</p>
         <p>Ваши выборы в этом путешествии будут влиять на исход игры</p>
     </div>
-    <img src="${pageContext.request.contextPath}/images/1.jpg" alt="стартовая картинка" width="204" height="192">
+    <img src="${pageContext.request.contextPath}/images/1.jpg" alt="стартовая картинка" style="width:700px; height:550px;object-fit:cover;">
 
     <!-- Форма ввода имени игрока -->
     <form method="post" class="player-form">

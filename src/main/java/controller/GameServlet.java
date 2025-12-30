@@ -65,7 +65,7 @@ public class GameServlet extends HttpServlet {
                             forward(req, response);
                     return;
                 }
-                if (newState.getCurrentStep() == 36 || newState.getCurrentStep() == 38 || newState.getCurrentStep() == 40 || newState.getCurrentStep() == 42) {
+                if (newState.getCurrentStep() == 36 || newState.getCurrentStep() == 38 || newState.getCurrentStep() == 40 || newState.getCurrentStep() == 42|| newState.getCurrentStep() == 44) {
 
                     ArrayList<Phrases> variants = phrases.get(newState.getCurrentStep());
                     session.setAttribute("variants",variants);

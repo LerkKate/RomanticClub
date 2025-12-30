@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta charset="UTF-8"/>
-    <title>Твое путешествие</title>
+    <title>Ваша тренировка</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/style.css"/>
 </head>
 <body>
@@ -17,7 +17,7 @@
 
 <form method="post" action="/game" class="player-form">
     <h2>Осталось времени:
-        <div id="timer">00:00:10</div>
+        <div id="timer">00:01:30</div>
     </h2>
 
     <c:if test="${sessionScope.showPicture}">
@@ -55,7 +55,7 @@
             });
         });
 
-        timer.start({countdown: true, startValues: {seconds: 10}});
+        timer.start({countdown: true, startValues: {seconds: 90}});
     });
 
     // Обработчик кнопки "Проверить"

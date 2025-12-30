@@ -3,86 +3,49 @@
 <html>
 <head>
     <meta charset="UTF-8"/>
-    <title>Мем ассоциации</title>
+    <title>Ваша тренировка</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/style.css"/>
-    <script>
-        let timer;
 
-        document.addEventListener('DOMContentLoaded', () => {
-            timer = new easytimer.Timer();
-
-            // Обновление таймера на странице
-            timer.addEventListener('secondsUpdated', () => {
-                const timeString = timer.getTimeValues().toString(); // формат "mm:ss"
-                document.getElementById('timer').textContent = timeString;
-            });
-
-            timer.addEventListener('targetAchieved', () => {
-                Swal.fire('Время истекло!', '', 'warning').then(() => {
-                    document.getElementById('answer').setAttribute('hidden', 'true');
-                    window.location.href = "${pageContext.request.contextPath}/game";
-                });
-            });
-
-            timer.start({countdown: true, startValues: {seconds: 10}});
-        });
-
-        function checkAnswer() {
-            // Находим правильный вариант из data-correct="true"
-            var options = document.querySelectorAll('input[name="answer"]');
-            var correctIndex = -1;
-            for (var i = 0; i < options.length; i++) {
-                if (options[i].dataset.correct === "true") {
-                    correctIndex = i;
-                    break;
-                }
-            }
-
-            // Проверяем выбранный ответ
-            var selectedIdx = -1;
-            for (var i = 0; i < options.length; i++) {
-                if (options[i].checked) {
-                    selectedIdx = i;
-                    break;
-                }
-            }
-
-            if (selectedIdx === -1) {
-                alert('Выберите один вариант!');
-                return;
-            }
-
-            if (selectedIdx === correctIndex) {
-                document.getElementById('choice').value = "угадали";
-                Swal.fire({
-                    icon: 'success',
-                    title: "Вы угадали слово!",
-                    showConfirmButton: false,
-                    html: '<button id="continueBtn" class="btn">Продолжить путешествие</button>'
-                }).then(() => {
-                    document.querySelector('.player-form').submit();
-                });
-                document.getElementById('continueBtn').disabled = false;
-
-
-                if (timer) {
-                    timer.stop();
-                }
-            } else {
-                alert('Некорректный ответ. Попробуйте еще раз.');
-            }
-        }
-
-        window.onload = function() {
-            startTimer();
-            document.getElementById('continueBtn').disabled = true;
-        };
-    </script>
 </head>
 <body>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>
+<script>
+    let timer;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        timer = new easytimer.Timer();
+
+        // Обновление таймера на странице
+        timer.addEventListener('secondsUpdated', () => {
+            const timeString = timer.getTimeValues().toString(); // формат "mm:ss"
+            document.getElementById('timer').textContent = timeString;
+        });
+
+        timer.addEventListener('targetAchieved', () => {
+            Swal.fire('Время истекло!', '', 'warning').then(() => {
+                var options = document.querySelectorAll('input[name="answer"]');
+                var correctIndex = -1;
+                for (var i = 0; i < options.length; i++) {
+                    options[i].setAttribute('hidden', 'true');
+                }
+
+                window.location.href = "${pageContext.request.contextPath}/game";
+            });
+        });
+
+        timer.start({countdown: true, startValues: {seconds: 60}});
+    });
+
+    window.onload = function () {
+        startTimer();
+        document.getElementById('continueBtn').disabled = true;
+    };
+</script>
 <h2>Выберите правильную фразу</h2>
 <h2>Осталось времени:
-    <div id="timer">00:00:10</div>
+    <div id="timer">00:01:00</div>
 </h2>
 
 <form method="post" action="/game" class="player-form" id="questionForm">
@@ -95,15 +58,15 @@
 
     <c:forEach var="variant" items="${variants}">
         <label>
-            <input type="radio" name="answer" value="${variant.index}" />
+            <input type="radio" name="answer" value="${variant.index}"/>
                 ${variant.text}
         </label><br/>
     </c:forEach>
 </form>
 
 <c:if test="${not empty param.answer}">
-    <c:set var="userAnswer" value="${param.answer}" />
-    <c:set var="correctIndex" value="${sessionScope.correctIndex}" />
+    <c:set var="userAnswer" value="${param.answer}"/>
+    <c:set var="correctIndex" value="${sessionScope.correctIndex}"/>
 
     <c:choose>
         <c:when test="${userAnswer == correctIndex}">
@@ -117,5 +80,58 @@
 </form>
 <br/>
 <button type="button" id="checkBtn" onclick="checkAnswer()">Проверить</button>
+<script>
+    function checkAnswer() {
+// Находим правильный вариант из data-correct="true"
+        var options = document.querySelectorAll('input[name="answer"]');
+        var correctIndex = -1;
+        for (var i = 0; i < options.length; i++) {
+            console.log('options[i].value: ', options[i].value); // для проверки в консоли
+            if (options[i].value === "1") {
+                correctIndex = i;
+                break;
+            }
+        }
+
+// Проверяем выбранный ответ
+        var selectedIdx = -1;
+        for (var i = 0; i < options.length; i++) {
+            if (options[i].checked) {
+                selectedIdx = i;
+                break;
+            }
+        }
+
+        if (selectedIdx === -1) {
+            alert('Выберите один вариант!');
+            return;
+        }
+
+        if (selectedIdx === correctIndex) {
+            document.getElementById('choice').value = "угадали";
+            Swal.fire({
+                icon: 'success',
+                title: "Вы угадали слово!",
+                showConfirmButton: false,
+                html: '<button id = "continueBtn" class = "btn" > Продолжить путешествие </button>'
+            }).then(() => {
+                document.querySelector('.player-form').submit();
+            });
+            document.getElementById('continueBtn').disabled = false;
+            document.addEventListener('click', function (e) {
+                if (e.target && e.target.id === 'continueBtn') {
+                    window.location.href = "${pageContext.request.contextPath}/game"; // переход по URL
+                }
+            });
+
+
+            if (timer) {
+                timer.stop();
+            }
+        } else {
+            alert('Некорректный ответ. Попробуйте еще раз.');
+        }
+    }
+</script>
 </body>
 </html>

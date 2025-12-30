@@ -66,13 +66,13 @@ public class GameLogic {
             }
         }
         // Если текущий шаг четный и не финальный
-        if ((gameStat.getCurrentStep() % 2 == 0) && !(gameStat.getCurrentStep() == 44)) {
+        if ((gameStat.getCurrentStep() % 2 == 0) && !(gameStat.getCurrentStep() == 46)) {
             newGameState = gameStat.nextStep(nextStep, textOnStep(nextStep));
             return newGameState;
 
         } else {
             // Если нечетное, то проверяем равно ли последнему, если не равно - выбор стата, если равно - конец игры
-            if (gameStat.getCurrentStep() == 44) {
+            if (gameStat.getCurrentStep() == 46) {
                 if (gameStat.getKidness() > gameStat.getCunning()) {
                     newGameState = gameStat.finalStep(finalText.get("Kindness"));
                     newGameState.setPathOfKind(true);

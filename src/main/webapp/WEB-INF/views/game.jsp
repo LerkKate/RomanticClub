@@ -3,12 +3,12 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>Твое путешествие</title>
+    <title>Ваша тренировка</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/style.css">
     <%--    <script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>--%>
 </head>
 <body>
-<h1>Твое путешествие</h1>
+<h1>Ваша тренировка</h1>
 
 <div class="game-message">
     <%--    <p>class="styled-text" ${sessionScope.gameState.message}</p>--%>
@@ -27,7 +27,7 @@
             </h2>
             <!-- Доброта -->
             <input type="radio" id="option1" name="choice" value="Доброта" required>
-            <label for="option1">Доброта</label><br/>
+            <label for="option1">Сила Вола</label><br/>
 
             <!-- Хитрость -->
             <input type="radio" id="option2" name="choice" value="Хитрость">
