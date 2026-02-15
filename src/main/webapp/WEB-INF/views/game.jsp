@@ -8,7 +8,6 @@
     <%--    <script src="https://cdn.jsdelivr.net/npm/easytimer.js/dist/easytimer.min.js"></script>--%>
 </head>
 <body>
-<h1>Ваша тренировка</h1>
 
 <div class="game-message">
     <%--    <p>class="styled-text" ${sessionScope.gameState.message}</p>--%>
@@ -23,15 +22,15 @@
         <c:when test="${sessionScope.showChoice}">
             <!-- Таймер  -->
             <h2>Осталось времени:
-                <div id="timer">00:00:45</div>
+                <div id="timer">00:00:55</div>
             </h2>
             <!-- Доброта -->
-            <input type="radio" id="option1" name="choice" value="Доброта" required>
-            <label for="option1">Сила Вола</label><br/>
+            <input type="radio" id="option1" name="choice" value="Реальность" required>
+            <label for="option1">Реальность</label><br/>
 
             <!-- Хитрость -->
-            <input type="radio" id="option2" name="choice" value="Хитрость">
-            <label id="label2" for="option2">Ловкость</label><br/><br/>
+            <input type="radio" id="option2" name="choice" value="Воображение">
+            <label id="label2" for="option2">Воображение</label><br/><br/>
 
             <input type="submit" value="Выбрать">
 

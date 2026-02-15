@@ -51,13 +51,13 @@ public class GameServlet extends HttpServlet {
                 session.setAttribute("gameState", newState);
                 if (newState.getCurrentStep() == 30 || newState.getCurrentStep() == 32 || newState.getCurrentStep() == 34) {
                     if (newState.getCurrentStep() == 30) {
-                        session.setAttribute("world", "выбор");
+                        session.setAttribute("world", "Маска");
                     }
                     if (newState.getCurrentStep() == 32) {
-                        session.setAttribute("world", "дружба");
+                        session.setAttribute("world", "Ванильное небо");
                     }
                     if (newState.getCurrentStep() == 34) {
-                        session.setAttribute("world", "любовь");
+                        session.setAttribute("world", "Гарри Поттер и Дары смерти:часть 2");
                     }
                     session.setAttribute("showPicture", true);
                     session.setAttribute("pathImage", gameState.getPathImage());
@@ -77,21 +77,26 @@ public class GameServlet extends HttpServlet {
                     return;
                 }
                 if (!(newState.getCurrentStep() % 2 == 0) && newState.getCurrentStep() < 29) {
-                    session.setAttribute("showPicture", false);
+                    //session.setAttribute("showPicture", false);
+                    session.setAttribute("showPicture", true);
                     session.setAttribute("showChoice", true);
+                    session.setAttribute("pathImage", gameState.getPathImage());
+                    //session.setAttribute("showChoice", false);
                     req.getRequestDispatcher("/WEB-INF/views/game.jsp").
                             forward(req, response);
                 } else {
                     session.setAttribute("showChoice", false);
+                    //session.setAttribute("showChoice", true);
                     session.setAttribute("showPicture", false);
+                    //session.setAttribute("showPicture", true);
                     req.getRequestDispatcher("/WEB-INF/views/game.jsp").
                             forward(req, response);
-                    if (newState.getCurrentStep() < 29) {
-                        session.setAttribute("showPicture", true);
-                        session.setAttribute("pathImage", gameState.getPathImage());
-                        req.getRequestDispatcher("/WEB-INF/views/game.jsp").
-                                forward(req, response);
-                    }
+//                    if (newState.getCurrentStep() < 29) {
+//                        session.setAttribute("showPicture", true);
+//                        session.setAttribute("pathImage", gameState.getPathImage());
+//                        req.getRequestDispatcher("/WEB-INF/views/game.jsp").
+//                                forward(req, response);
+//                    }
                 }
             }
         }
@@ -131,9 +136,13 @@ public class GameServlet extends HttpServlet {
             session.setAttribute("gameState", newState);
             if (!(newState.getCurrentStep() % 2 == 0) && (newState.getCurrentStep() < 29)) {
                 session.setAttribute("showChoice", true);
+                session.setAttribute("showPicture", true);
+                session.setAttribute("pathImage", currentState.getPathImage());
+                //session.setAttribute("showChoice", false);
             } else {
                 session.setAttribute("showChoice", false);
-                if (newState.getCurrentStep() % 2 == 0) {
+                //session.setAttribute("showChoice", true);
+                if (newState.getCurrentStep() % 2 == 0&& newState.getCurrentStep() >28) {
                     session.setAttribute("showPicture", true);
                     session.setAttribute("pathImage", currentState.getPathImage());
                 } else {

@@ -111,7 +111,7 @@
             document.getElementById('choice').value = "угадали";
             Swal.fire({
                 icon: 'success',
-                title: "Вы угадали слово!",
+                title: "Вы угадали!",
                 showConfirmButton: false,
                 html: '<button id = "continueBtn" class = "btn" > Продолжить путешествие </button>'
             }).then(() => {

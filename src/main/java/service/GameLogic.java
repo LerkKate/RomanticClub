@@ -52,9 +52,9 @@ public class GameLogic {
         GameState newGameState;
         int nextStep = gameStat.getCurrentStep() + 1;
 
-        // Три шага при угадываниии слова увеличивают оба стата
-        if((gameStat.getCurrentStep() % 2 == 0)&&(gameStat.getCurrentStep()>29)&& (gameStat.getCurrentStep()<43)){
-            if(choice.equals("угадали")) {
+        // Три шага при угадывании слова увеличивают оба стата
+        if ((gameStat.getCurrentStep() % 2 == 0) && (gameStat.getCurrentStep() > 29) && (gameStat.getCurrentStep() < 43)) {
+            if (choice.equals("угадали")) {
                 GameLogic.makeStat(gameStat, "Хитрость");
                 GameLogic.makeStat(gameStat, "Доброта");
                 newGameState = gameStat.incrStat(nextStep,
@@ -67,7 +67,12 @@ public class GameLogic {
         }
         // Если текущий шаг четный и не финальный
         if ((gameStat.getCurrentStep() % 2 == 0) && !(gameStat.getCurrentStep() == 46)) {
-            newGameState = gameStat.nextStep(nextStep, textOnStep(nextStep));
+            //newGameState = gameStat.nextStep(nextStep, textOnStep(nextStep));
+            if (gameStat.getCurrentStep() < 28) {
+                newGameState = gameStat.nextStepWithPicture(nextStep, textOnStep(nextStep));
+            } else {
+                newGameState = gameStat.nextStep(nextStep, textOnStep(nextStep));
+            }
             return newGameState;
 
         } else {
@@ -82,18 +87,24 @@ public class GameLogic {
                 return newGameState;
             } else // обработка, если текущий нечетный
             {
-                if(choice == null){
+                if (choice == null) {
                     newGameState = gameStat.nextStepWithPicture(nextStep, textOnStep(nextStep));
                     return newGameState;
+                } else {
+                    GameLogic.makeStat(gameStat, choice);
+                    if (gameStat.getCurrentStep() < 28) {
+                        newGameState = gameStat.incrStat(nextStep, textOnStep(nextStep),
+                                gameStat.getCunning(),
+                                gameStat.getKidness());
+                    } else {
+                        newGameState = gameStat.incrStatWithPicture(nextStep,
+                                textOnStep(nextStep),
+                                gameStat.getCunning(),
+                                gameStat.getKidness()
+                        );
+                    }
+                    return newGameState;
                 }
-                else{
-                GameLogic.makeStat(gameStat, choice);
-                newGameState = gameStat.incrStatWithPicture(nextStep,
-                        textOnStep(nextStep),
-                        gameStat.getCunning(),
-                        gameStat.getKidness()
-                );
-                return newGameState;}
             }
         }
     }

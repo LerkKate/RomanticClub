@@ -3,12 +3,11 @@
 <html>
 <head>
     <meta charset="UTF-8"/>
-    <title>Ваша тренировка</title>
+    <title>Ваше задание</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/style.css"/>
 </head>
 <body>
 
-<h1>Твое путешествие</h1>
 <div class="game-message">
     <p id="text" class="styled-text">
         ${sessionScope.gameState.message}
@@ -77,7 +76,7 @@
 
             Swal.fire({
                 icon: 'success',
-                title: "Вы угадали слово!",
+                title: "Вы угадали!",
                 showConfirmButton: false,
                 html: '<button id="continueBtn" class="btn">Продолжить путешествие</button>'
             }).then(() => {
