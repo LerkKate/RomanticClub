@@ -32,11 +32,11 @@ public class GameLogic {
      * Метод для увеличения статов
      */
     public static GameState makeStat(GameState gameStat, String choice) {
-        if (choice.equals("Хитрость")) {
+        if (choice.equals("Реальность")) {
             gameStat.setCunning(gameStat.getCunning() + 1);
             return gameStat;
         }
-        if (choice.equals("Доброта")) {
+        if (choice.equals("Воображение")) {
             gameStat.setKidness(gameStat.getKidness() + 1);
             return gameStat;
         } else {
@@ -55,8 +55,8 @@ public class GameLogic {
         // Три шага при угадывании слова увеличивают оба стата
         if ((gameStat.getCurrentStep() % 2 == 0) && (gameStat.getCurrentStep() > 29) && (gameStat.getCurrentStep() < 43)) {
             if (choice.equals("угадали")) {
-                GameLogic.makeStat(gameStat, "Хитрость");
-                GameLogic.makeStat(gameStat, "Доброта");
+                GameLogic.makeStat(gameStat, "Реальность");
+                GameLogic.makeStat(gameStat, "Воображение");
                 newGameState = gameStat.incrStat(nextStep,
                         textOnStep(nextStep),
                         gameStat.getCunning(),

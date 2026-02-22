@@ -18,14 +18,14 @@
     <c:choose>
         <c:when test="${sessionScope.pathOfKidness}">
             <div class="result-message">
-                <p>Вы шли по пути ловкости </p>
-                <img src="${pageContext.request.contextPath}/images/2.jpg" alt="стартовая картинка" style="width:700px; height:550px;object-fit:cover;">
+                <p>Вы шли по пути воображения </p>
+                <img src="${pageContext.request.contextPath}/images/3.jpg" alt="стартовая картинка" style="width:700px; height:550px;object-fit:cover;">
             </div>
         </c:when>
         <c:when test="${!sessionScope.pathOfKidness}">
             <div class="result-message">
-                <p>Вы шли по пути силы воли </p>
-                <img src="${pageContext.request.contextPath}/images/3.jpg" alt="стартовая картинка" style="width:700px; height:550px;object-fit:cover;">
+                <p>Вы шли по пути реальности </p>
+                <img src="${pageContext.request.contextPath}/images/2.jpg" alt="стартовая картинка" style="width:700px; height:550px;object-fit:cover;">
             </div>
         </c:when>
     </c:choose>
